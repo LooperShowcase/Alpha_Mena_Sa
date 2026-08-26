@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet The Cat!</title>
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Lavishly Yours & Arial fallback -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lavishly+Yours&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ------------------------------
+       GENERAL PAGE
+    ------------------------------ */
+    </style>
+</head>
+
+<body>
+    <ul id="navbar">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="toyger.html">Toyger</a></li>
+        <li><a href="Thai-Siamese.html">Thai Siamese</a></li>
+        <li><a class="active" href="petcat.html">My Pet</a></li>
+        <li><a href="adpot.html">adpot a cat</a></li>
+
+    </ul>
+
+    <!-- NAVIGATION BAR -->
+    <ul id="navbar">
+        <li>
+            <button class="nav-tab-btn active" id="tab-btn-cat" onclick="switchSection('cat')">
+                <i class="fa-solid fa-cat"></i> Pet Cat
+            </button>
+        </li>
+        <li>
+            <button class="nav-tab-btn" id="tab-btn-coats" onclick="switchSection('coats')">
+                <i class="fa-solid fa-palette"></i> Fur Coats (Skins)
+            </button>
+        </li>
+        <li>
+            <button class="nav-tab-btn" id="tab-btn-accessories" onclick="switchSection('accessories')">
+                <i class="fa-solid fa-hat-wizard"></i> Accessories
+            </button>
+        </li>
+        <li>
+            <button class="nav-tab-btn" id="tab-btn-upgrades" onclick="switchSection('upgrades')">
+                <i class="fa-solid fa-store"></i> Upgrades
+            </button>
+        </li>
+        <li class="nav-stats-badge">
+            <i class="fa-solid fa-heart" style="color: #f3a0a0;"></i>
+            <span id="nav-love-count">0</span> Love Points
+        </li>
+        <li class="nav-stats-badge">
+            <i class="fa-solid fa-bolt" style="color: #f7d283;"></i>
+            <span id="nav-per-sec">0</span> /sec
+        </li>
+        <li>
+            <button class="nav-tab-btn" onclick="toggleSound()" title="Toggle Sound">
+                <i id="sound-icon" class="fa-solid fa-volume-high"></i>
+            </button>
+        </li>
+    </ul>
+
+    <!-- MAIN CAT SECTION -->
+    <section id="cat">
+        <h1>Pet The Cat!</h1>
+        <h4>Shower your kitty with love, unlock fancy fur coats, and collect cute accessories!</h4>
+
+        <!-- CAT INTERACTIVE STAGE -->
+        <div class="cat-stage-container" id="stage-container">
+            <svg id="cat-stage-svg" viewBox="0 0 300 300" onclick="handlePet(event)">
+                <defs>
+                    <!-- Coat Gradients -->
+                    <linearGradient id="coat-tabby" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#fb923c" />
+                        <stop offset="100%" stop-color="#ea580c" />
+                    </linearGradient>
+                    <linearGradient id="coat-tuxedo" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#475569" />
+                        <stop offset="100%" stop-color="#0f172a" />
+                    </linearGradient>
+                    <linearGradient id="coat-calico" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#fed7aa" />
+                        <stop offset="50%" stop-color="#fdba74" />
+                        <stop offset="100%" stop-color="#64748b" />
+                    </linearGradient>
+                    <linearGradient id="coat-pink" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#fbcfe8" />
+                        <stop offset="100%" stop-color="#d98f8f" />
+                    </linearGradient>
+                    <linearGradient id="coat-void" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#4338ca" />
+                        <stop offset="100%" stop-color="#09090b" />
+                    </linearGradient>
+                    <linearGradient id="coat-golden" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#fef08a" />
+                        <stop offset="50%" stop-color="#facc15" />
+                        <stop offset="100%" stop-color="#ca8a04" />
+                    </linearGradient>
+                </defs>
+
+                <!-- Tail -->
+                <path id="cat-tail"
+                    d="M 210 220 C 260 210, 270 140, 240 120 C 230 110, 220 130, 235 145 C 250 160, 235 200, 195 205 Z"
+                    fill="url(#coat-tabby)" />
+
+                <!-- Body -->
+                <ellipse id="cat-body" cx="150" cy="205" rx="75" ry="60" fill="url(#coat-tabby)" />
+                <path id="cat-belly" d="M 115 190 Q 150 170 185 190 Q 180 245 150 250 Q 120 245 115 190 Z"
+                    fill="#ffffff" opacity="0.85" />
+
+                <!-- Paws -->
+                <ellipse cx="110" cy="255" rx="18" ry="12" fill="#ffffff" />
+                <ellipse cx="190" cy="255" rx="18" ry="12" fill="#ffffff" />
+
+                <!-- Ears -->
+                <g id="cat-ears">
+                    <polygon points="85,115 60,45 120,80" fill="url(#coat-tabby)" />
+                    <polygon points="88,105 70,58 112,82" fill="#fbcfe8" />
+                    <polygon points="215,115 240,45 180,80" fill="url(#coat-tabby)" />
+                    <polygon points="212,105 230,58 188,82" fill="#fbcfe8" />
+                </g>
+
+                <!-- Head -->
+                <circle id="cat-head" cx="150" cy="125" r="62" fill="url(#coat-tabby)" />
+
+                <!-- Tabby Stripes Overlay -->
+                <g id="tabby-stripes" opacity="0.3">
+                    <path d="M 140 68 L 150 82 L 160 68 L 155 88 L 145 88 Z" fill="#7c2d12" />
+                    <path d="M 98 120 Q 115 122 110 132 Q 95 130 98 120 Z" fill="#7c2d12" />
+                    <path d="M 202 120 Q 185 122 190 132 Q 205 130 202 120 Z" fill="#7c2d12" />
+                </g>
+
+                <!-- Eyes -->
+                <g id="cat-eyes">
+                    <circle cx="120" cy="120" r="13" fill="#1e293b" />
+                    <circle cx="116" cy="116" r="4" fill="#ffffff" />
+                    <circle cx="180" cy="120" r="13" fill="#1e293b" />
+                    <circle cx="176" cy="116" r="4" fill="#ffffff" />
+                </g>
+
+                <!-- Cheeks -->
+                <ellipse cx="102" cy="132" rx="8" ry="5" fill="#d98f8f" opacity="0.6" />
+                <ellipse cx="198" cy="132" rx="8" ry="5" fill="#d98f8f" opacity="0.6" />
+
+                <!-- Nose & Mouth -->
+                <polygon points="146,132 154,132 150,137" fill="#d98f8f" />
+                <path d="M 142 141 Q 150 148 150 141 Q 150 148 158 141" stroke="#4b3b32" stroke-width="2.5"
+                    stroke-linecap="round" fill="none" />
+
+                <!-- Whiskers -->
+                <g stroke="#7c6255" stroke-width="2" stroke-linecap="round" opacity="0.7">
+                    <line x1="85" y1="128" x2="50" y2="120" />
+                    <line x1="85" y1="136" x2="48" y2="136" />
+                    <line x1="215" y1="128" x2="250" y2="120" />
+                    <line x1="215" y1="136" x2="252" y2="136" />
+                </g>
+
+                <!-- Dynamic Accessories SVG Layer -->
+                <g id="layer-neck" style="display: none;">
+                    <g id="acc-bowtie" style="display: none;">
+                        <rect x="135" y="165" width="30" height="8" rx="4" fill="#d98f8f" />
+                        <polygon points="135,169 118,158 118,180" fill="#9b6262" />
+                        <polygon points="165,169 182,158 182,180" fill="#9b6262" />
+                        <circle cx="150" cy="169" r="6" fill="#6b4f3f" />
+                    </g>
+                    <g id="acc-bell-collar" style="display: none;">
+                        <path d="M 100 162 Q 150 178 200 162" stroke="#d98f8f" stroke-width="7" fill="none"
+                            stroke-linecap="round" />
+                        <circle cx="150" cy="173" r="7" fill="#facc15" />
+                    </g>
+                </g>
+
+                <g id="layer-eyes" style="display: none;">
+                    <g id="acc-sunglasses" style="display: none;">
+                        <rect x="98" y="106" width="46" height="28" rx="6" fill="#4b3b32" />
+                        <rect x="156" y="106" width="46" height="28" rx="6" fill="#4b3b32" />
+                        <line x1="144" y1="116" x2="156" y2="116" stroke="#4b3b32" stroke-width="4" />
+                        <polygon points="104,110 120,110 110,130 102,130" fill="#ffffff" opacity="0.3" />
+                        <polygon points="162,110 178,110 168,130 160,130" fill="#ffffff" opacity="0.3" />
+                    </g>
+                    <g id="acc-monocle" style="display: none;">
+                        <circle cx="180" cy="120" r="16" fill="none" stroke="#ca8a04" stroke-width="3" />
+                        <line x1="196" y1="120" x2="210" y2="155" stroke="#ca8a04" stroke-width="2" />
+                    </g>
+                </g>
+
+                <g id="layer-head" style="display: none;">
+                    <g id="acc-party-hat" style="display: none;">
+                        <polygon points="150,22 118,75 182,75" fill="#d98f8f" />
+                        <circle cx="150" cy="20" r="8" fill="#facc15" />
+                    </g>
+                    <g id="acc-crown" style="display: none;">
+                        <polygon points="115,75 125,40 138,62 150,32 162,62 175,40 185,75" fill="#facc15"
+                            stroke="#ca8a04" stroke-width="2" />
+                        <rect x="115" y="70" width="70" height="8" rx="2" fill="#ca8a04" />
+                    </g>
+                    <g id="acc-wizard-hat" style="display: none;">
+                        <path d="M 90 78 Q 150 68 210 78 Q 150 84 90 78 Z" fill="#6b4f3f" />
+                        <path d="M 120 74 L 140 10 L 175 74 Z" fill="#9b6262" />
+                        <polygon points="148,32 151,38 157,39 152,43 154,49 148,46 142,49 144,43 139,39 145,38"
+                            fill="#facc15" />
+                    </g>
+                </g>
+            </svg>
+        </div>
+
+        <!-- MAIN BUTTON -->
+        <div id="more-abuot-cat">
+            <button onclick="handlePet(event)">
+                <i class="fa-solid fa-hand-holding-heart"></i> Click to Pet The Cat!
+            </button>
+        </div>
+
+        <h2>Cat Mood & Stats</h2>
+        <p>
+            Current Mood: <strong id="cat-mood-text" style="color:#9b6262;">Cozy & Purring 😺</strong><br>
+            Pet Power: <strong id="pet-power-text" style="color:#6b4f3f;">+1 Love / Pet</strong><br>
+            Total Pets Given: <strong id="total-pets-text" style="color:#6b4f3f;">0</strong>
+        </p>
+    </section>
+
+    <!-- SECTIONS FOR COATS, ACCESSORIES & UPGRADES -->
+
+    <!-- FUR COATS SECTION -->
+    <div id="sec-coats" style="display: none;">
+        <ul class="item-list" id="coats-list">
+            <!-- Injected via JavaScript -->
+        </ul>
+    </div>
+
+    <!-- ACCESSORIES SECTION -->
+    <div id="sec-accessories" style="display: none;">
+        <ul class="item-list" id="accessories-list">
+            <!-- Injected via JavaScript -->
+        </ul>
+    </div>
+
+    <!-- UPGRADES SECTION -->
+    <div id="sec-upgrades" style="display: none;">
+        <ul class="item-list" id="upgrades-list">
+            <!-- Injected via JavaScript -->
+        </ul>
+    </div>
+
+    <!-- CAT CARE FEEDBACK FORM -->
+    <h2>Send a Love Note / Feedback</h2>
+    <form onsubmit="event.preventDefault(); alert('Thank you for giving extra love to the kitty!');">
+        <label for="owner-name">Your Name:</label>
+        <input type="text" id="owner-name" placeholder="Cat Lover" required><br>
+
+        <label for="cat-nickname">Kitty Nickname:</label>
+        <input type="text" id="cat-nickname" placeholder="Fluffy" required><br>
+
+        <label for="treat-count">Treats Saved:</label>
+        <input type="number" id="treat-count" value="5" min="1"><br>
+
+        <input type="submit" value="Send Kitty Love">
+    </form>
+
+    <!-- GAME LOGIC SCRIPT -->
+    <script>
+        /* Game State */
+        const DEFAULT_STATE = {
+            lovePoints: 0,
+            totalPets: 0,
+            clickPower: 1,
+            passivePerSec: 0,
+            soundEnabled: true,
+            currentCoat: 'tabby',
+            equippedAcc: { head: null, eyes: null, neck: null },
+            unlockedCoats: ['tabby'],
+            unlockedAcc: [],
+            upgradeLevels: {}
+        };
+
+        let gameState = { ...DEFAULT_STATE };
+
+        /* Catalog Data */
+        const FUR_COATS = [
+            { id: 'tabby', name: 'Classic Orange Tabby', price: 0, desc: 'Friendly, warm, and playful!', gradient: 'url(#coat-tabby)' },
+            { id: 'tuxedo', name: 'Dapper Tuxedo', price: 150, desc: 'Dressed in a formal black suit coat.', gradient: 'url(#coat-tuxedo)' },
+            { id: 'calico', name: 'Sweet Calico', price: 500, desc: 'A beautiful trio-color cozy coat.', gradient: 'url(#coat-calico)' },
+            { id: 'pink', name: 'Rose Bubblegum', price: 1500, desc: 'Extra soft, sweet pink styled fur.', gradient: 'url(#coat-pink)' },
+            { id: 'void', name: 'Midnight Void', price: 4000, desc: 'Stare into the void... and it purrs!', gradient: 'url(#coat-void)' },
+            { id: 'golden', name: 'Golden Sphynx', price: 10000, desc: 'Pure luxury 24k gold coat.', gradient: 'url(#coat-golden)' }
+        ];
+
+        const ACCESSORIES = [
+            { id: 'party-hat', slot: 'head', name: 'Party Cone Hat', price: 100, desc: 'Celebratory hat for kitty parties!' },
+            { id: 'wizard-hat', slot: 'head', name: 'Arcane Wizard Hat', price: 1200, desc: 'Casts cute spells of joy.' },
+            { id: 'crown', slot: 'head', name: 'Royal Crown', price: 8000, desc: 'Rule all felines in luxury.' },
+            { id: 'sunglasses', slot: 'eyes', name: 'Cool Shades', price: 250, desc: 'Too cool for catnap school.' },
+            { id: 'monocle', slot: 'eyes', name: 'Fancy Monocle', price: 2000, desc: 'For distinguished high-society cats.' },
+            { id: 'bowtie', slot: 'neck', name: 'Red Bowtie', price: 75, desc: 'Charming and snazzy neckwear.' },
+            { id: 'bell-collar', slot: 'neck', name: 'Golden Bell Collar', price: 450, desc: 'Jingles sweetly when petted.' }
+        ];
+
+        const UPGRADES = [
+            { id: 'feather', name: 'Feather Wand', basePrice: 20, clickAdd: 1, passiveAdd: 0, desc: '+1 Love per pet click', icon: 'fa-feather' },
+            { id: 'post', name: 'Scratching Post', basePrice: 50, clickAdd: 0, passiveAdd: 1, desc: '+1 Love per second', icon: 'fa-cubes' },
+            { id: 'nip', name: 'Premium Catnip', basePrice: 200, clickAdd: 2, passiveAdd: 5, desc: '+2 click power, +5/sec', icon: 'fa-leaf' },
+            { id: 'tuna', name: 'Delicious Tuna Can', basePrice: 1000, clickAdd: 0, passiveAdd: 25, desc: '+25 Love per second', icon: 'fa-fish' },
+            { id: 'laser', name: 'Automated Laser Toy', basePrice: 5000, clickAdd: 10, passiveAdd: 100, desc: '+10 click power, +100/sec', icon: 'fa-bolt' }
+        ];
+
+        /* Web Audio Sound Synthesizer */
+        let audioCtx = null;
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) audioCtx = new AudioContext();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playSound(type) {
+            if (!gameState.soundEnabled) return;
+            initAudio();
+            if (!audioCtx) return;
+
+            try {
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'pet') {
+                    const startFreq = 420 + Math.random() * 100;
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(startFreq, now);
+                    osc.frequency.exponentialRampToValueAtTime(startFreq * 1.35, now + 0.08);
+                    osc.frequency.exponentialRampToValueAtTime(startFreq * 0.9, now + 0.2);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+                    osc.start(now);
+                    osc.stop(now + 0.23);
+                } else if (type === 'buy') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.setValueAtTime(659.25, now + 0.08);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+                    osc.start(now);
+                    osc.stop(now + 0.26);
+                }
+            } catch (e) { console.warn(e); }
+        }
+
+        function toggleSound() {
+            gameState.soundEnabled = !gameState.soundEnabled;
+            const icon = document.getElementById('sound-icon');
+            if (gameState.soundEnabled) {
+                icon.className = 'fa-solid fa-volume-high';
+                playSound('buy');
+            } else {
+                icon.className = 'fa-solid fa-volume-xmark';
+            }
+            saveGame();
+        }
+
+        /* Petting Handler */
+        function handlePet(e) {
+            initAudio();
+            gameState.lovePoints += gameState.clickPower;
+            gameState.totalPets += 1;
+            playSound('pet');
+
+            const svg = document.getElementById('cat-stage-svg');
+            svg.classList.remove('pet-animated');
+            void svg.offsetWidth;
+            svg.classList.add('pet-animated');
+
+            // Floating Particle
+            const container = document.getElementById('stage-container');
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.innerHTML = `+${gameState.clickPower} <i class="fa-solid fa-heart"></i>`;
+
+            let x = container.offsetWidth / 2 - 20;
+            let y = 80;
+            if (e && e.clientX && e.clientY) {
+                const rect = container.getBoundingClientRect();
+                x = e.clientX - rect.left - 15;
+                y = e.clientY - rect.top - 15;
+            }
+            particle.style.left = `${x}px`;
+            particle.style.top = `${y}px`;
+
+            container.appendChild(particle);
+            setTimeout(() => particle.remove(), 850);
+
+            updateUI();
+        }
+
+        /* Section / Tab Switching */
+        function switchSection(secName) {
+            document.querySelectorAll('.nav-tab-btn').forEach(btn => btn.classList.remove('active'));
+            const activeBtn = document.getElementById(`tab-btn-${secName}`);
+            if (activeBtn) activeBtn.classList.add('active');
+
+            document.getElementById('sec-coats').style.display = (secName === 'coats') ? 'block' : 'none';
+            document.getElementById('sec-accessories').style.display = (secName === 'accessories') ? 'block' : 'none';
+            document.getElementById('sec-upgrades').style.display = (secName === 'upgrades') ? 'block' : 'none';
+
+            // Scroll to shop if opened
+            if (secName !== 'cat') {
+                const secEl = document.getElementById(`sec-${secName}`);
+                if (secEl) secEl.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        /* Render Lists */
+        function renderShopLists() {
+            // Coats
+            const coatsContainer = document.getElementById('coats-list');
+            coatsContainer.innerHTML = '';
+            FUR_COATS.forEach(coat => {
+                const isUnlocked = gameState.unlockedCoats.includes(coat.id);
+                const isEquipped = gameState.currentCoat === coat.id;
+                const canAfford = gameState.lovePoints >= coat.price;
+
+                const li = document.createElement('li');
+                li.innerHTML = `
+          <div class="item-info">
+            <div class="item-icon" style="background: ${coat.gradient}; border: 1px solid #ead4cc;"></div>
+            <div>
+              <strong style="color:#6b4f3f;">${coat.name}</strong><br>
+              <small style="color:#7c6255;">${coat.desc}</small>
+            </div>
+          </div>
+          <div>
+            ${isEquipped
+                        ? `<span style="color:#9b6262; font-weight:bold;">Equipped</span>`
+                        : isUnlocked
+                            ? `<button class="btn-style" onclick="applyCoat('${coat.id}')">Wear Coat</button>`
+                            : `<button class="btn-style" ${!canAfford ? 'disabled' : ''} onclick="buyCoat('${coat.id}')">Buy (${coat.price} Love)</button>`}
+          </div>
+        `;
+                coatsContainer.appendChild(li);
+            });
+
+            // Accessories
+            const accContainer = document.getElementById('accessories-list');
+            accContainer.innerHTML = '';
+            ACCESSORIES.forEach(acc => {
+                const isUnlocked = gameState.unlockedAcc.includes(acc.id);
+                const isEquipped = gameState.equippedAcc[acc.slot] === acc.id;
+                const canAfford = gameState.lovePoints >= acc.price;
+
+                const li = document.createElement('li');
+                li.innerHTML = `
+          <div class="item-info">
+            <div class="item-icon"><i class="fa-solid ${acc.slot === 'head' ? 'fa-hat-wizard' : acc.slot === 'eyes' ? 'fa-glasses' : 'fa-ribbon'}"></i></div>
+            <div>
+              <strong style="color:#6b4f3f;">${acc.name}</strong><br>
+              <small style="color:#7c6255;">${acc.desc}</small>
+            </div>
+          </div>
+          <div>
+            ${isEquipped
+                        ? `<button class="btn-style" style="background-color:#6b4f3f;" onclick="equipAccessory('${acc.id}')">Remove</button>`
+                        : isUnlocked
+                            ? `<button class="btn-style" onclick="equipAccessory('${acc.id}')">Wear</button>`
+                            : `<button class="btn-style" ${!canAfford ? 'disabled' : ''} onclick="buyAccessory('${acc.id}')">Buy (${acc.price} Love)</button>`}
+          </div>
+        `;
+                accContainer.appendChild(li);
+            });
+
+            // Upgrades
+            const upgContainer = document.getElementById('upgrades-list');
+            upgContainer.innerHTML = '';
+            UPGRADES.forEach(upg => {
+                const level = gameState.upgradeLevels[upg.id] || 0;
+                const currentPrice = Math.floor(upg.basePrice * Math.pow(1.18, level));
+                const canAfford = gameState.lovePoints >= currentPrice;
+
+                const li = document.createElement('li');
+                li.innerHTML = `
+          <div class="item-info">
+            <div class="item-icon"><i class="fa-solid ${upg.icon}"></i></div>
+            <div>
+              <strong style="color:#6b4f3f;">${upg.name}</strong> (Lvl ${level})<br>
+              <small style="color:#7c6255;">${upg.desc}</small>
+            </div>
+          </div>
+          <div>
+            <button class="btn-style" ${!canAfford ? 'disabled' : ''} onclick="buyUpgrade('${upg.id}')">Upgrade (${currentPrice} Love)</button>
+          </div>
+        `;
+                upgContainer.appendChild(li);
+            });
+        }
+
+        /* Game Actions */
+        function applyCoat(coatId) {
+            const coat = FUR_COATS.find(c => c.id === coatId);
+            if (!coat) return;
+            gameState.currentCoat = coatId;
+
+            document.getElementById('cat-body').setAttribute('fill', coat.gradient);
+            document.getElementById('cat-head').setAttribute('fill', coat.gradient);
+            document.getElementById('cat-tail').setAttribute('fill', coat.gradient);
+
+            const earsGroup = document.getElementById('cat-ears');
+            const outerEars = earsGroup.querySelectorAll('polygon:nth-child(odd)');
+            outerEars.forEach(el => el.setAttribute('fill', coat.gradient));
+
+            const stripes = document.getElementById('tabby-stripes');
+            if (stripes) stripes.style.display = (coatId === 'tabby') ? 'block' : 'none';
+
+            saveGame();
+            renderShopLists();
+        }
+
+        function buyCoat(coatId) {
+            const coat = FUR_COATS.find(c => c.id === coatId);
+            if (!coat || gameState.lovePoints < coat.price) return;
+            gameState.lovePoints -= coat.price;
+            gameState.unlockedCoats.push(coatId);
+            playSound('buy');
+            applyCoat(coatId);
+            updateUI();
+        }
+
+        function equipAccessory(accId) {
+            const acc = ACCESSORIES.find(a => a.id === accId);
+            if (!acc) return;
+
+            if (gameState.equippedAcc[acc.slot] === accId) {
+                gameState.equippedAcc[acc.slot] = null;
+            } else {
+                gameState.equippedAcc[acc.slot] = accId;
+            }
+
+            playSound('buy');
+            updateAccessoriesSVG();
+            saveGame();
+            renderShopLists();
+        }
+
+        function buyAccessory(accId) {
+            const acc = ACCESSORIES.find(a => a.id === accId);
+            if (!acc || gameState.lovePoints < acc.price) return;
+            gameState.lovePoints -= acc.price;
+            gameState.unlockedAcc.push(accId);
+            playSound('buy');
+            equipAccessory(accId);
+            updateUI();
+        }
+
+        function updateAccessoriesSVG() {
+            ACCESSORIES.forEach(acc => {
+                const el = document.getElementById(`acc-${acc.id}`);
+                if (el) el.style.display = 'none';
+            });
+
+            ['head', 'eyes', 'neck'].forEach(slot => {
+                const equippedId = gameState.equippedAcc[slot];
+                const layerGroup = document.getElementById(`layer-${slot}`);
+                if (equippedId) {
+                    if (layerGroup) layerGroup.style.display = 'block';
+                    const accEl = document.getElementById(`acc-${equippedId}`);
+                    if (accEl) accEl.style.display = 'block';
+                } else {
+                    if (layerGroup) layerGroup.style.display = 'none';
+                }
+            });
+        }
+
+        function buyUpgrade(upgId) {
+            const upg = UPGRADES.find(u => u.id === upgId);
+            if (!upg) return;
+            const level = gameState.upgradeLevels[upgId] || 0;
+            const currentPrice = Math.floor(upg.basePrice * Math.pow(1.18, level));
+
+            if (gameState.lovePoints < currentPrice) return;
+            gameState.lovePoints -= currentPrice;
+            gameState.upgradeLevels[upgId] = level + 1;
+
+            recalculateStats();
+            playSound('buy');
+            updateUI();
+        }
+
+        function recalculateStats() {
+            let clickPower = 1;
+            let passivePerSec = 0;
+            UPGRADES.forEach(upg => {
+                const level = gameState.upgradeLevels[upg.id] || 0;
+                clickPower += upg.clickAdd * level;
+                passivePerSec += upg.passiveAdd * level;
+            });
+            gameState.clickPower = clickPower;
+            gameState.passivePerSec = passivePerSec;
+        }
+
+        function updateUI() {
+            document.getElementById('nav-love-count').innerText = Math.floor(gameState.lovePoints).toLocaleString();
+            document.getElementById('nav-per-sec').innerText = gameState.passivePerSec.toLocaleString();
+            document.getElementById('pet-power-text').innerText = `+${gameState.clickPower} Love / Pet`;
+            document.getElementById('total-pets-text').innerText = gameState.totalPets.toLocaleString();
+
+            const moodEl = document.getElementById('cat-mood-text');
+            if (gameState.totalPets > 500) moodEl.innerText = "Ecstatic & Purring 😻";
+            else if (gameState.totalPets > 100) moodEl.innerText = "Super Happy 😸";
+            else if (gameState.totalPets > 20) moodEl.innerText = "Cozy & Happy 😺";
+            else moodEl.innerText = "Quiet Kitty 😼";
+
+            renderShopLists();
+        }
+
+        /* Local Storage Save/Load */
+        function saveGame() {
+            try { localStorage.setItem('petCatSaveData', JSON.stringify(gameState)); } catch (e) { }
+        }
+
+        function loadGame() {
+            try {
+                const data = localStorage.getItem('petCatSaveData');
+                if (data) gameState = { ...DEFAULT_STATE, ...JSON.parse(data) };
+            } catch (e) { }
+        }
+
+        /* Game Loop */
+        let lastTick = Date.now();
+        function gameLoop() {
+            const now = Date.now();
+            const delta = (now - lastTick) / 1000;
+            lastTick = now;
+
+            if (gameState.passivePerSec > 0) {
+                gameState.lovePoints += gameState.passivePerSec * delta;
+                document.getElementById('nav-love-count').innerText = Math.floor(gameState.lovePoints).toLocaleString();
+            }
+            requestAnimationFrame(gameLoop);
+        }
+
+        setInterval(saveGame, 5000);
+
+        /* Initialization */
+        window.onload = function () {
+            loadGame();
+            recalculateStats();
+            applyCoat(gameState.currentCoat || 'tabby');
+            updateAccessoriesSVG();
+            updateUI();
+            lastTick = Date.now();
+            requestAnimationFrame(gameLoop);
+        };
+    </script>
+</body>
+
+</html>

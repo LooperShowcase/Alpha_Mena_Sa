@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paws & Claws - Cat Adoption Center</title>
+    <!-- Google Fonts for cursive title -->
+    <link href="https://fonts.googleapis.com/css2?family=Lavishly+Yours&display=swap" rel="stylesheet">
+    <!-- Link to your CSS style -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <ul id="navbar">
+        <li><a href=" index.html">Home</a></li>
+        <li><a href="toyger.html">Toyger</a></li>
+        <li><a href="Thai-Siamese.html">Thai Siamese</a></li>
+        <li><a href="petcat.html">My Pet</a></li>
+        <li><a class="active href=" adpot.html">adpot a cat</a></li>
+
+    </ul>
+
+    <!-- MAIN HERO / CAT SECTION -->
+    <div id="cat">
+        <h1>Find Your Purrfect Match</h1>
+        <h4>Give a loving home to a furry friend today</h4>
+
+        <div class="cat-stage-container">
+            <!-- Decorative SVG Cat Illustration -->
+            <svg id="cat-stage-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="100" cy="120" rx="60" ry="50" fill="#d98f8f" />
+                <circle cx="100" cy="80" r="45" fill="#d98f8f" />
+                <polygon points="65,45 80,15 95,50" fill="#9b6262" />
+                <polygon points="135,45 120,15 105,50" fill="#9b6262" />
+                <circle cx="85" cy="75" r="6" fill="#4b3b32" />
+                <circle cx="115" cy="75" r="6" fill="#4b3b32" />
+                <polygon points="100,88 94,80 106,80" fill="#4b3b32" />
+                <path d="M 92 95 Q 100 102 108 95" stroke="#4b3b32" stroke-width="3" fill="none"
+                    stroke-linecap="round" />
+                <path d="M 155 130 Q 180 140 170 110" stroke="#d98f8f" stroke-width="12" fill="none"
+                    stroke-linecap="round" />
+            </svg>
+        </div>
+
+        <h2>Welcome to Our Shelter</h2>
+        <p>Every cat deserves a safe, cozy lap to sleep on and a family to love. All of our rescue cats are vaccinated,
+            microchipped, spayed/neutered, and eager to meet their forever humans. Take a look at our available
+            companions below!</p>
+    </div>
+
+    <!-- ADOPTABLE CATS LIST -->
+    <div id="adoptable-cats" style="width: 85%; max-width: 1000px; margin: 0 auto;">
+        <h2>Meet Our Current Rescues</h2>
+    </div>
+
+    <ul class="item-list">
+        <li>
+            <div class="item-info">
+                <div class="item-icon">🐱</div>
+                <div>
+                    <strong>Oliver</strong><br>
+                    <small style="color: #7c6255;">Age: 2 years | Breed: Tabby Mix | Playful & Affectionate</small>
+                </div>
+            </div>
+            <a href="#adopt-form" class="btn-style">Adopt Oliver</a>
+        </li>
+        <li>
+            <div class="item-info">
+                <div class="item-icon">🐈</div>
+                <div>
+                    <strong>Luna</strong><br>
+                    <small style="color: #7c6255;">Age: 1 year | Breed: Black Shorthair | Curious & Sweet</small>
+                </div>
+            </div>
+            <a href="#adopt-form" class="btn-style">Adopt Luna</a>
+        </li>
+        <li>
+            <div class="item-info">
+                <div class="item-icon">🐾</div>
+                <div>
+                    <strong>Simba</strong><br>
+                    <small style="color: #7c6255;">Age: 3 years | Breed: Ginger Fluff | Calm & Lap-loving</small>
+                </div>
+            </div>
+            <a href="#adopt-form" class="btn-style">Adopt Simba</a>
+        </li>
+    </ul>
+
+    <!-- ADOPTION PROCESS -->
+    <div id="adoption-process"></div>
+    <ul class="item-list">
+        <li>
+            <div class="item-info">
+                <div class="item-icon">1</div>
+                <div>
+                    <strong>Submit an Application</strong><br>
+                    <small style="color: #7c6255;">Fill out our quick online form below to tell us about your
+                        home.</small>
+                </div>
+            </div>
+        </li>
+        <li>
+            <div class="item-info">
+                <div class="item-icon">2</div>
+                <div>
+                    <strong>Meet & Greet</strong><br>
+                    <small style="color: #7c6255;">Schedule a visit to bond with your potential new family
+                        member.</small>
+                </div>
+            </div>
+        </li>
+        <li>
+            <div class="item-info">
+                <div class="item-icon">3</div>
+                <div>
+                    <strong>Welcome Home!</strong><br>
+                    <small style="color: #7c6255;">Complete the final adoption paperwork and take your cat home.</small>
+                </div>
+            </div>
+        </li>
+    </ul>
+
+    <!-- ACTION BUTTON -->
+    <div id="more-abuot-cat">
+        <a href="#adopt-form">Ready to Adopt? Fill Out the Form</a>
+    </div>
+
+    <!-- ADOPTION APPLICATION FORM -->
+    <form id="adopt-form">
+        <h2 style="margin-top: 0; border-left: none; background: none; padding: 0; color: #9b6262;">Adoption Application
+        </h2>
+
+        <div style="margin-bottom: 15px;">
+            <label for="fullname">Full Name:</label>
+            <input type="text" id="fullname" name="fullname" placeholder="Your Name" required>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label for="catname">Cat's Name:</label>
+            <input type="text" id="catname" name="catname" placeholder="e.g. Oliver, Luna..." required>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label for="experience">Years Experience:</label>
+            <input type="number" id="experience" name="experience" min="0" max="50" value="1">
+        </div>
+
+        <div style="text-align: center;">
+            <input type="submit" value="Submit Application">
+        </div>
+    </form>
+
+</body>
+
+</html>

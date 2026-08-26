@@ -1,0 +1,402 @@
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #fff8f2;
+      color: #4b3b32;
+      font-family: Arial, sans-serif;
+      line-height: 1.7;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    /* ------------------------------
+       NAVIGATION BAR
+    ------------------------------ */
+    #navbar {
+      list-style-type: none;
+      margin: 0;
+      padding: 0;
+      background-color: #6b4f3f;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    #navbar li {
+      margin: 0;
+    }
+
+    #navbar li a,
+    #navbar li button.nav-tab-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: white;
+      background: none;
+      border: none;
+      text-decoration: none;
+      padding: 18px 25px;
+      font-size: 17px;
+      font-family: Arial, sans-serif;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    #navbar li a:hover,
+    #navbar li button.nav-tab-btn:hover {
+      background-color: #d98f8f;
+    }
+
+    #navbar li a.active,
+    #navbar li button.nav-tab-btn.active {
+      background-color: #d98f8f;
+      font-weight: bold;
+    }
+
+    .nav-stats-badge {
+      background-color: rgba(255, 255, 255, 0.15);
+      padding: 8px 16px;
+      border-radius: 20px;
+      color: #fff8f2;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 5px 10px;
+    }
+
+    /* ------------------------------
+       MAIN CAT SECTION
+    ------------------------------ */
+    #cat {
+      width: 85%;
+      max-width: 1000px;
+      margin: 45px auto;
+      background-color: white;
+      padding: 40px;
+      border-radius: 25px;
+      box-shadow: 0 8px 25px rgba(100, 70, 50, 0.12);
+      box-sizing: border-box;
+    }
+
+    /* ------------------------------
+       MAIN TITLE
+    ------------------------------ */
+    #cat h1 {
+      font-family: "Lavishly Yours", cursive;
+      font-size: 65px;
+      text-align: center;
+      color: #9b6262;
+      margin-bottom: 5px;
+      margin-top: 0;
+    }
+
+    #cat h4 {
+      text-align: center;
+      color: #7c6255;
+      font-size: 22px;
+      margin-top: 0;
+      margin-bottom: 30px;
+    }
+
+    /* ------------------------------
+       HEADINGS
+    ------------------------------ */
+    #cat h2 {
+      color: #9b6262;
+      background-color: #fff0eb;
+      padding: 10px 15px;
+      border-left: 6px solid #d98f8f;
+      border-radius: 10px;
+      margin-top: 35px;
+    }
+
+    /* ------------------------------
+       TEXT
+    ------------------------------ */
+    #cat p {
+      font-size: 17px;
+      color: #5d4a40;
+    }
+
+    /* ------------------------------
+       CAT STAGE & DISPLAY
+    ------------------------------ */
+    .cat-stage-container {
+      text-align: center;
+      position: relative;
+      margin: 20px auto;
+    }
+
+    #cat-stage-svg {
+      display: block;
+      width: 45%;
+      max-width: 450px;
+      min-width: 250px;
+      margin: 20px auto;
+      cursor: pointer;
+      filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.18));
+      transition: transform 0.3s ease;
+    }
+
+    #cat-stage-svg:hover {
+      transform: scale(1.03);
+    }
+
+    @keyframes petBounce {
+      0% {
+        transform: scale(1, 1);
+      }
+
+      30% {
+        transform: scale(1.12, 0.88);
+      }
+
+      60% {
+        transform: scale(0.95, 1.05);
+      }
+
+      80% {
+        transform: scale(1.02, 0.98);
+      }
+
+      100% {
+        transform: scale(1, 1);
+      }
+    }
+
+    .pet-animated {
+      animation: petBounce 0.35s ease-in-out;
+    }
+
+    /* Floating Point / Heart Animations */
+    @keyframes floatUpFade {
+      0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+
+      100% {
+        opacity: 0;
+        transform: translateY(-70px) scale(1.2);
+      }
+    }
+
+    .particle {
+      position: absolute;
+      pointer-events: none;
+      animation: floatUpFade 0.85s ease-out forwards;
+      font-weight: bold;
+      color: #9b6262;
+      font-size: 22px;
+      z-index: 50;
+    }
+
+    /* ------------------------------
+       READ MORE / ACTION BUTTONS
+    ------------------------------ */
+    #more-abuot-cat {
+      width: 85%;
+      max-width: 1000px;
+      margin: 30px auto;
+      text-align: center;
+    }
+
+    #more-abuot-cat button,
+    #more-abuot-cat a {
+      display: inline-block;
+      background-color: #d98f8f;
+      color: white;
+      text-decoration: none;
+      padding: 13px 25px;
+      border-radius: 25px;
+      font-size: 17px;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    #more-abuot-cat button:hover,
+    #more-abuot-cat a:hover {
+      background-color: #9b6262;
+      transform: translateY(-2px);
+    }
+
+    /* ------------------------------
+       CAT NEEDS & ITEM LISTS
+    ------------------------------ */
+    body>ul:not(#navbar),
+    .item-list {
+      width: 75%;
+      max-width: 800px;
+      margin: 20px auto 40px;
+      background-color: white;
+      padding: 30px 50px;
+      border-radius: 20px;
+      box-shadow: 0 5px 20px rgba(100, 70, 50, 0.1);
+      list-style-type: none;
+      box-sizing: border-radius;
+    }
+
+    body>ul:not(#navbar) li,
+    .item-list li {
+      padding: 12px;
+      color: #5d4a40;
+      border-bottom: 1px solid #fff0eb;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .item-list li:last-child {
+      border-bottom: none;
+    }
+
+    .item-info {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .item-icon {
+      width: 45px;
+      height: 45px;
+      background-color: #fff0eb;
+      color: #9b6262;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    /* ------------------------------
+       FORM
+    ------------------------------ */
+    form {
+      width: 85%;
+      max-width: 600px;
+      margin: 30px auto 60px;
+      background-color: white;
+      padding: 35px;
+      border-radius: 20px;
+      box-shadow: 0 5px 20px rgba(100, 70, 50, 0.1);
+      box-sizing: border-box;
+    }
+
+    form label {
+      display: inline-block;
+      width: 180px;
+      color: #6b4f3f;
+      font-weight: bold;
+    }
+
+    form input[type="text"],
+    form input[type="number"] {
+      padding: 10px;
+      border: 2px solid #ead4cc;
+      border-radius: 10px;
+      background-color: #fffaf7;
+      font-size: 15px;
+      outline: none;
+      margin-bottom: 5px;
+    }
+
+    form input[type="text"]:focus,
+    form input[type="number"]:focus {
+      border-color: #d98f8f;
+    }
+
+    /* ------------------------------
+       SUBMIT & ACTION BUTTONS
+    ------------------------------ */
+    form input[type="submit"],
+    .btn-style {
+      display: inline-block;
+      margin: 10px auto 0;
+      padding: 10px 22px;
+      background-color: #d98f8f;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+      text-decoration: none;
+    }
+
+    form input[type="submit"]:hover,
+    .btn-style:hover {
+      background-color: #9b6262;
+      transform: scale(1.05);
+    }
+
+    .btn-style:disabled {
+      background-color: #ead4cc !important;
+      color: #9e8981 !important;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    /* ------------------------------
+       MOBILE DESIGN
+    ------------------------------ */
+    @media (max-width: 700px) {
+      #navbar {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      #navbar li a,
+      #navbar li button.nav-tab-btn {
+        padding: 12px;
+        width: 100%;
+        justify-content: center;
+      }
+
+      #cat {
+        width: 90%;
+        padding: 20px;
+      }
+
+      #cat h1 {
+        font-size: 45px;
+      }
+
+      #cat h4 {
+        font-size: 18px;
+      }
+
+      #cat-stage-svg {
+        width: 80%;
+      }
+
+      body>ul:not(#navbar),
+      .item-list {
+        width: 90%;
+        padding: 20px;
+      }
+
+      form {
+        width: 90%;
+      }
+
+      form label {
+        display: block;
+        width: auto;
+        margin-bottom: 5px;
+      }
+
+      form input[type="text"],
+      form input[type="number"] {
+        width: 90%;
+      }
+    }
